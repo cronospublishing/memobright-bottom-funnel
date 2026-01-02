@@ -1392,7 +1392,7 @@ a {
 
 /* Copyright Footer */
 .copyright-footer {
-  background: #333;
+  background: #ffff;
   color: #999;
   text-align: center;
   padding: 20px;
@@ -1495,5 +1495,65 @@ a {
 
   .discount-content h2 {
     font-size: 24px;
+  }
+}
+
+.legal-footer {
+  background-color: #000b2e;
+  color: #cfe6df;
+  font-family: Arial, sans-serif;
+  padding: 40px 20px;
+}
+
+.legal-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.legal-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.legal-footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.legal-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.legal-footer-copy {
+  font-size: 13px;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.legal-footer-company {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  opacity: 0.85;
+}
+
+.legal-footer-disclaimer {
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .legal-footer-links {
+    gap: 12px;
+  }
+
+  .legal-footer-links a {
+    font-size: 13px;
   }
 }
