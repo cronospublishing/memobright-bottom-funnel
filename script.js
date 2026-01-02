@@ -73,33 +73,32 @@ document
     observer.observe(el);
   });
 
-// Header
-function getOrdinal(day) {
-  if (day > 3 && day < 21) return day + "th";
-  switch (day % 10) {
-    case 1:
-      return day + "st";
-    case 2:
-      return day + "nd";
-    case 3:
-      return day + "rd";
-    default:
-      return day + "th";
+// Ultimos 3 dias no Header
+function getLastDays(count) {
+  const dates = [];
+
+  for (let i = count - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    dates.push(d);
   }
+
+  return dates;
 }
 
-const now = new Date();
+function getOrdinalDE(n) {
+  // Em alemão, datas usam ponto: 1., 2., 3.
+  return `${n}.`;
+}
 
-// último dia do mês atual
-const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+const last3Days = getLastDays(3);
 
-const days = [
-  getOrdinal(lastDay),
-  getOrdinal(lastDay - 1),
-  getOrdinal(lastDay - 2),
-];
+// Mês em alemão
+const monthName = last3Days[0].toLocaleString("de-DE", { month: "long" });
+
+const daysFormatted = last3Days.map((d) => getOrdinalDE(d.getDate()));
 
 document.getElementById("discountText").innerHTML = `
-      <span>🎉 60% Discount</span> Available only on December
-      ${days[2]}, ${days[1]} and ${days[0]}.
-    `;
+  <span>🎉 60 % Rabatt</span> Nur verfügbar am
+  ${daysFormatted[0]}, ${daysFormatted[1]} und ${daysFormatted[2]} ${monthName}.
+`;
